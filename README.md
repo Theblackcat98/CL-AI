@@ -14,23 +14,20 @@ A minimal command-line tool to get bash commands from local LLMs.
 
 ## Installation
 
-This package will be installable via pip:
+CL-AI is not on PyPI yet. Install it from GitHub, or from a clone:
+
 ```bash
-pip install cl-ai
+pipx install git+https://github.com/Theblackcat98/CL-AI
+
+# or, from a local checkout
+pip install .
 ```
 
-Previously, to run directly from source:
-```bash
-# Make the script executable (if running from source)
-# chmod +x cmd_ai.py
-
-# Optional: create a symlink in your PATH (if running from source)
-# ln -s $(pwd)/cmd_ai.py ~/.local/bin/cl-ai
-```
+Both install the `cl-ai` command. It needs Python 3.8+ and a running Ollama server.
 
 ## Usage
 
-Once installed via pip, you can run `cl-ai` directly.
+Once installed, run `cl-ai` directly.
 
 ### Interactive Mode
 
@@ -97,6 +94,10 @@ Configuration options:
 - `prompt_prefix`: System prompt for the LLM
 - `auto_run_prompt`: Whether to prompt to run commands (true/false)
 
+## Safety
+
+CL-AI only suggests commands. When it offers to run one, the prompt defaults to **no**, and an accepted command is executed through your shell exactly as shown, so read it first. Multi-line replies run as a single script.
+
 ## Running Tests
 
 Unit tests are included to ensure functionality. To run the tests, navigate to the project directory and use the following command:
@@ -104,8 +105,7 @@ Unit tests are included to ensure functionality. To run the tests, navigate to t
 ```bash
 python -m unittest discover -v
 ```
-This will automatically discover and run all tests in the `test_cmd_ai.py` file.
-(Note: Test file name might need update if module name `cmd_ai.py` changes).
+This discovers and runs the tests in `test_cmd_ai.py`.
 
 ## Examples
 
