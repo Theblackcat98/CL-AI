@@ -31,8 +31,10 @@ class CLAI:
             if result.stdout:
                 console.print(Text(result.stdout.strip()))
             if result.stderr:
-                error_output = Text(f"[red]Error output:[/red]\n"
-                                    f"{result.stderr.strip()}")
+                error_output = Text.assemble(
+                    ("Error output:\n", "red"),
+                    result.stderr.strip(),
+                )
                 console.print(error_output)
             if result.returncode != 0:
                 console.print(
@@ -56,15 +58,22 @@ class CLAI:
         elif command_str == "!history": # Added handling for history command
             list_conversations(self.conversations, console)
         elif command_str == "!clear": # Added handling for clear command
-            self.conversations = {}
-            self.save_conversations()
-            console.print("[green]History cleared.[/green]")
+            answer = Prompt.ask(
+                Text("Delete ALL saved conversations? This cannot be undone."),
+                choices=["y", "n"], default="n"
+            )
+            if answer == "y":
+                self.conversations = {}
+                self.save_conversations()
+                console.print("[green]History cleared.[/green]")
+            else:
+                console.print("[yellow]History kept.[/yellow]")
         elif command_str == "!quit":
             console.print("[green]Goodbye![/green]")
             return False, conversation_id
         else:
             response = await query_llm(self.config, command_str, self.conversations, conversation_id)
-            console.print(f"\n[blue]{response}[/blue]\n")
+            console.print(Text.assemble("\n", (response, "blue"), "\n"))
 
             if not conversation_id:
                 conversation_id = os.urandom(4).hex()
@@ -87,9 +96,9 @@ class CLAI:
                     "[yellow]───────────────────────────────────[/yellow]"
                 )
                 console.print(separator)
-                console.print(Text.from_markup(
-                    f"[yellow]Extracted command:[/] "
-                    f"[bold]{extracted_cmd}[/bold]"
+                console.print(Text.assemble(
+                    ("Extracted command: ", "yellow"),
+                    (extracted_cmd, "bold"),
                 ))
                 run_prompt = Prompt.ask(
                     Text.from_markup(
@@ -166,7 +175,7 @@ class CLAI:
             original_messages = self.conversations[conversation_id]["messages"]
 
         response = await query_llm(self.config, query, self.conversations, conversation_id)
-        console.print(f"\n[blue]{response}[/blue]\n")
+        console.print(Text.assemble("\n", (response, "blue"), "\n"))
 
         if title and conversation_id:
             # Branching: create a new conversation with a new title
@@ -200,9 +209,9 @@ class CLAI:
                 "[yellow]───────────────────────────────────[/yellow]"
             )
             console.print(separator)
-            console.print(Text.from_markup(
-                f"[yellow]Extracted command:[/] "
-                f"[bold]{extracted_cmd}[/bold]"
+            console.print(Text.assemble(
+                ("Extracted command: ", "yellow"),
+                (extracted_cmd, "bold"),
             ))
             run_prompt = Prompt.ask(
                 Text.from_markup(

@@ -104,7 +104,7 @@ Unit tests are included to ensure functionality. To run the tests, navigate to t
 ```bash
 python -m unittest discover -v
 ```
-This will automatically discover and run all tests in the `test_cmd_ai.py` file.
+This will automatically discover and run all tests in the `test_cl_ai.py` file.
 (Note: Test file name might need update if module name `cmd_ai.py` changes).
 
 ## Examples
