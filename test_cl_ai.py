@@ -99,8 +99,9 @@ class TestCLAI(unittest.TestCase):
         mock_list_conversations.assert_called_once()
         self.assertIs(mock_list_conversations.call_args.args[0], cl_ai.conversations)
 
+    @patch("cl_ai.core.Prompt.ask", return_value="y")
     @patch("cl_ai.core.save_conversations")
-    def test_clear_command_removes_and_saves_history(self, mock_save_conversations):
+    def test_clear_command_removes_and_saves_history(self, mock_save_conversations, _ask):
         cl_ai = CLAI.__new__(CLAI)
         cl_ai.config = {}
         cl_ai.conversations = {"abcd": {"title": "Example", "messages": []}}
@@ -114,6 +115,19 @@ class TestCLAI(unittest.TestCase):
         self.assertEqual(cl_ai.conversations, {})
         mock_save_conversations.assert_called_once()
         self.assertIs(mock_save_conversations.call_args.args[0], cl_ai.conversations)
+
+    @patch("cl_ai.core.Prompt.ask", return_value="n")
+    @patch("cl_ai.core.save_conversations")
+    def test_clear_command_keeps_history_when_declined(self, mock_save_conversations, _ask):
+        cl_ai = CLAI.__new__(CLAI)
+        cl_ai.config = {}
+        cl_ai.conversations = {"abcd": {"title": "Example", "messages": []}}
+
+        keep_running, _ = asyncio.run(cl_ai.process_command("!clear"))
+
+        self.assertTrue(keep_running)
+        self.assertIn("abcd", cl_ai.conversations)
+        mock_save_conversations.assert_not_called()
 
 if __name__ == '__main__':
     unittest.main()

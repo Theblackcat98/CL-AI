@@ -25,7 +25,7 @@ def load_config(console) -> Dict[str, Any]:
     """Load config from file or use defaults."""
     if os.path.exists(CONFIG_FILE):
         try:
-            with open(CONFIG_FILE, "r") as f:
+            with open(CONFIG_FILE, "r", encoding="utf-8") as f:
                 config_data = json.load(f)
                 if not isinstance(config_data, dict):
                     console.print(
@@ -61,7 +61,7 @@ def load_config(console) -> Dict[str, Any]:
         f"Creating with default settings.[/yellow]"
     )
     try:
-        with open(CONFIG_FILE, "w") as f:
+        with open(CONFIG_FILE, "w", encoding="utf-8") as f:
             json.dump(DEFAULT_CONFIG, f, indent=2)
         return DEFAULT_CONFIG
     except PermissionError as e:
@@ -83,7 +83,7 @@ def load_conversations(console) -> Dict[str, Any]:
     """Load conversations from file."""
     if os.path.exists(CONVERSATIONS_FILE):
         try:
-            with open(CONVERSATIONS_FILE, "r") as f:
+            with open(CONVERSATIONS_FILE, "r", encoding="utf-8") as f:
                 conversations_data = json.load(f)
                 if not isinstance(conversations_data, dict):
                     console.print(
@@ -119,7 +119,7 @@ def load_conversations(console) -> Dict[str, Any]:
 def save_conversations(conversations, console):
     """Save conversations to file."""
     try:
-        with open(CONVERSATIONS_FILE, "w") as f:
+        with open(CONVERSATIONS_FILE, "w", encoding="utf-8") as f:
             json.dump(conversations, f, indent=2)
     except PermissionError as e:
         console.print(
@@ -133,7 +133,7 @@ def save_conversations(conversations, console):
 def save_config(config, console):
     """Save config to file."""
     try:
-        with open(CONFIG_FILE, "w") as f:
+        with open(CONFIG_FILE, "w", encoding="utf-8") as f:
             json.dump(config, f, indent=2)
         console.print("[green]Configuration saved.[/green]")
     except PermissionError as e:

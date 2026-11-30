@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "cl-ai"
 version = "0.1.0"
 authors = [
-  { name="CL AI Contributor", email="contributor@example.com" },
+  { name="Theblackcat98" },
 ]
 description = "A minimal command-line tool to get bash commands from local LLMs."
 readme = "README.md"

@@ -28,7 +28,7 @@ jobs:
         pip install .[dev] # Install package and dev dependencies
 
     - name: Lint package source and tests
-      run: flake8 cl_ai test_cmd_ai.py --show-source --statistics --select=E9,F63,F7,F82,F401
+      run: flake8 cl_ai test_cl_ai.py --show-source --statistics --select=E9,F63,F7,F82,F401
 
     - name: Test with unittest
       run: |
